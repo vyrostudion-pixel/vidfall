@@ -1,4 +1,4 @@
-# Builds the Windows and Mac apps, tests each one, and publishes them as a release.
+# Builds the Windows and Mac apps, tests each one, and adds those that pass to the release.
 # Start it by pushing a tag such as v1.0.0, or by hand to build without publishing.
 name: Build apps
 
@@ -16,7 +16,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     permissions:
-      contents: read
+      contents: write
     defaults:
       run:
         shell: bash
@@ -32,29 +32,27 @@ jobs:
       - run: python build.py
       - name: Test the packaged app
         run: |
-          if [ "$RUNNER_OS" = Windows ]; then app="dist/Go Downloader/Go Downloader.exe"
-          else app="dist/Go Downloader.app/Contents/MacOS/Go Downloader"; fi
+          if [ "$RUNNER_OS" = Windows ]; then app="dist/Vidfall/Vidfall.exe"
+          else app="dist/Vidfall.app/Contents/MacOS/Vidfall"; fi
           "$app" --serve 8801 &
           python check.py 8801
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}
           path: |
-            dist/GoDownloader-*.exe
-            dist/GoDownloader-*.dmg
+            dist/Vidfall-*.exe
+            dist/Vidfall-*.dmg
           if-no-files-found: error
-
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          merge-multiple: true
-          path: files
-      - run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --title "Go Downloader $GITHUB_REF_NAME" --generate-notes
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Windows opens the release; the Mac builds wait for it and add their files.
+          if [ "$RUNNER_OS" = Windows ]; then
+            gh release create "$GITHUB_REF_NAME" dist/Vidfall-Windows.exe --verify-tag --title "Vidfall ${GITHUB_REF_NAME#v}" --generate-notes
+          else
+            for attempt in $(seq 40); do gh release view "$GITHUB_REF_NAME" && break; sleep 15; done
+            gh release upload "$GITHUB_REF_NAME" dist/Vidfall-*.dmg
+          fi

@@ -1,4 +1,4 @@
-# Go Downloader
+# Vidfall
 
 A free app for Windows that saves videos to your computer. A Mac version is coming. Paste a link, pick a quality up to 4K or audio only, and download. No ads, no account.
 
@@ -19,7 +19,7 @@ To run it without building: `python app/main.py`
 
 ## Release a new version
 
-Change `VERSION`, commit, then push a matching tag such as `v1.0.1`. GitHub builds and tests every version of the app and publishes them only if all of them pass.
+Change `VERSION`, commit, then push a matching tag such as `v1.0.1`. GitHub builds and tests the app for each system and publishes the ones that pass.
 
 ## License
 

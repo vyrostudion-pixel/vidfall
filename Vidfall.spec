@@ -46,13 +46,13 @@ a = Analysis(
     excludes=["yt_dlp", "yt_dlp_ejs", "imageio_ffmpeg", "numpy", "PIL", *sorted(UNUSED)],
 )
 exe = EXE(
-    PYZ(a.pure), a.scripts, [], exclude_binaries=True, name="Go Downloader",
+    PYZ(a.pure), a.scripts, [], exclude_binaries=True, name="Vidfall",
     console=False, icon="app/icon.ico" if WINDOWS else "app/icon.png",
 )
-folder = COLLECT(exe, a.binaries, a.datas, name="Go Downloader")
+folder = COLLECT(exe, a.binaries, a.datas, name="Vidfall")
 if not WINDOWS:
     BUNDLE(
-        folder, name="Go Downloader.app", icon="app/icon.png", version=VERSION,
-        bundle_identifier="app.godownloader.desktop",
+        folder, name="Vidfall.app", icon="app/icon.png", version=VERSION,
+        bundle_identifier="app.vidfall.desktop",
         info_plist={"NSHighResolutionCapable": True, "NSAppTransportSecurity": {"NSAllowsLocalNetworking": True}},
     )

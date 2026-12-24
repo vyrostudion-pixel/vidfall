@@ -1,10 +1,10 @@
 ; Windows installer. Installs for the current user, so it needs no administrator password.
 [Setup]
 AppId={{6B0E5C1D-3A54-4B0B-9D0F-5C8E6A2F41D7}
-AppName=Go Downloader
+AppName=Vidfall
 AppVersion={#Version}
-DefaultDirName={autopf}\Go Downloader
-DefaultGroupName=Go Downloader
+DefaultDirName={autopf}\Vidfall
+DefaultGroupName=Vidfall
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -12,9 +12,9 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 WizardStyle=modern
 SetupIconFile=app\icon.ico
-UninstallDisplayIcon={app}\Go Downloader.exe
+UninstallDisplayIcon={app}\Vidfall.exe
 OutputDir=dist
-OutputBaseFilename=GoDownloader-Windows
+OutputBaseFilename=Vidfall-Windows
 Compression=lzma2/fast
 SolidCompression=yes
 CloseApplications=yes
@@ -23,17 +23,28 @@ CloseApplications=yes
 Name: desktopicon; Description: "Add a shortcut to the desktop"
 
 [InstallDelete]
+; Version 1.0 was called Go Downloader. Remove what it left behind.
+Type: files; Name: "{autoprograms}\Go Downloader.lnk"
+Type: files; Name: "{autodesktop}\Go Downloader.lnk"; Check: OldVersionInstalled
+Type: filesandordirs; Name: "{localappdata}\Go Downloader"
+Type: files; Name: "{app}\Go Downloader.exe"
 Type: filesandordirs; Name: "{app}\_internal"
 
 [Files]
-Source: "dist\Go Downloader\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+Source: "dist\Vidfall\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Go Downloader"; Filename: "{app}\Go Downloader.exe"
-Name: "{autodesktop}\Go Downloader"; Filename: "{app}\Go Downloader.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Vidfall"; Filename: "{app}\Vidfall.exe"
+Name: "{autodesktop}\Vidfall"; Filename: "{app}\Vidfall.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Go Downloader.exe"; Description: "Open Go Downloader"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Vidfall.exe"; Description: "Open Vidfall"; Flags: nowait postinstall skipifsilent
+
+[Code]
+function OldVersionInstalled: Boolean;
+begin
+  Result := FileExists(ExpandConstant('{app}\Go Downloader.exe'));
+end;
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{localappdata}\Go Downloader"
+Type: filesandordirs; Name: "{localappdata}\Vidfall"

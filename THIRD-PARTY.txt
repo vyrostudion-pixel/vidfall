@@ -1,4 +1,4 @@
-Go Downloader includes these separate programs and libraries, unmodified:
+Vidfall includes these separate programs and libraries, unmodified:
 
 yt-dlp         Unlicense          https://github.com/yt-dlp/yt-dlp
 yt-dlp-ejs     Unlicense/MIT/ISC  https://github.com/yt-dlp/ejs

@@ -1,4 +1,4 @@
-"""Go Downloader: opens the app window.
+"""Vidfall: opens the app window.
 
 `--serve PORT` runs without a window, for testing a build.
 """
@@ -27,7 +27,7 @@ def clean_temp():
 def message(text):
     if paths.WINDOWS:
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, text, "Go Downloader", 0x40)
+        ctypes.windll.user32.MessageBoxW(None, text, "Vidfall", 0x40)
 
 
 def allow_right_click(window):
@@ -52,13 +52,13 @@ def open_window(url):
     if paths.WINDOWS:
         from webview.platforms import winforms
         if not winforms.is_chromium:
-            message("Go Downloader needs Microsoft Edge WebView2.\n\n"
-                    "Get it free from Microsoft, then open Go Downloader again:\n"
+            message("Vidfall needs Microsoft Edge WebView2.\n\n"
+                    "Get it free from Microsoft, then open Vidfall again:\n"
                     "https://go.microsoft.com/fwlink/p/?LinkId=2124703")
             return
 
     window = webview.create_window(
-        "Go Downloader", url, width=1060, height=900, min_size=(400, 560),
+        "Vidfall", url, width=1060, height=900, min_size=(400, 560),
         background_color="#070919",
         localization={"global.quitConfirmation": "A download is still running. Close and cancel it?"},
     )

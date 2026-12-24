@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Go Downloader</title>
+<title>Vidfall</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><linearGradient id='g' x2='1' y2='1'><stop stop-color='%232f6bff'/><stop offset='1' stop-color='%238a3ffc'/></linearGradient><rect width='32' height='32' rx='8' fill='url(%23g)'/><path d='M9 7l7 7 7-7M9 16l7 7 7-7' stroke='white' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <style>
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -120,9 +120,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, var(--blue), va
 <main>
   <h1>
     <svg viewBox="0 0 32 32" aria-hidden="true"><linearGradient id="g" x2="1" y2="1"><stop stop-color="#2f6bff"/><stop offset="1" stop-color="#8a3ffc"/></linearGradient><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M9 7l7 7 7-7M9 16l7 7 7-7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Go Downloader
+    Vidfall
   </h1>
-  <p class="lead">Paste a video link, pick a quality or audio only, and download.</p>
+  <p class="lead">Video downloader. Paste a link, pick a quality or audio only, and download.</p>
 
   <form id="form">
     <input id="url" type="text" inputmode="url" placeholder="Paste a link here" aria-label="Video link" autocomplete="off" spellcheck="false" autofocus>
@@ -161,7 +161,7 @@ async function post(path, data) {
   try {
     res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
   } catch {
-    throw new Error('Go Downloader stopped responding. Close it and open it again.');
+    throw new Error('Vidfall stopped responding. Close it and open it again.');
   }
   const body = await res.json();
   if (!res.ok) throw new Error(body.error);
@@ -291,7 +291,7 @@ async function refresh() {
   try {
     jobs = await (await fetch('/api/jobs')).json();
   } catch {
-    say('Go Downloader stopped responding. Close it and open it again.', true);
+    say('Vidfall stopped responding. Close it and open it again.', true);
     return;
   }
   flow = jobs.reduce((sum, j) => sum + j.speed, 0);

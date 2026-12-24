@@ -31,7 +31,7 @@ ERRORS = [
     ("getaddrinfo", "No internet connection."),
     ("timed out", "The connection timed out. Try again."),
     ("no space left", "Not enough disk space."),
-    ("http error 403", "The site refused the download. Close Go Downloader and open it again so it can update itself."),
+    ("http error 403", "The site refused the download. Close Vidfall and open it again so it can update itself."),
 ]
 
 

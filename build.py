@@ -45,13 +45,13 @@ def mac_image():
     stage = ROOT / "build" / "dmg"
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir(parents=True)
-    run("ditto", "dist/Go Downloader.app", stage / "Go Downloader.app")
+    run("ditto", "dist/Vidfall.app", stage / "Vidfall.app")
     (stage / "Applications").symlink_to("/Applications")
-    run("hdiutil", "create", "-volname", "Go Downloader", "-srcfolder", stage,
-        "-ov", "-format", "UDZO", f"dist/GoDownloader-Mac-{chip}.dmg")
+    run("hdiutil", "create", "-volname", "Vidfall", "-srcfolder", stage,
+        "-ov", "-format", "UDZO", f"dist/Vidfall-Mac-{chip}.dmg")
 
 
 if __name__ == "__main__":
     prepare_tools()
-    run(sys.executable, "-m", "PyInstaller", "--noconfirm", "--log-level", "WARN", "GoDownloader.spec")
+    run(sys.executable, "-m", "PyInstaller", "--noconfirm", "--log-level", "WARN", "Vidfall.spec")
     windows_installer() if WINDOWS else mac_image()

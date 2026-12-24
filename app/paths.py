@@ -9,11 +9,11 @@ FROZEN = getattr(sys, "frozen", False)
 RESOURCES = Path(sys._MEIPASS) if FROZEN else Path(__file__).parent
 
 if WINDOWS:
-    DATA_DIR = Path(os.environ["LOCALAPPDATA"]) / "Go Downloader"
+    DATA_DIR = Path(os.environ["LOCALAPPDATA"]) / "Vidfall"
 else:
-    DATA_DIR = Path.home() / "Library" / "Application Support" / "Go Downloader"
+    DATA_DIR = Path.home() / "Library" / "Application Support" / "Vidfall"
 
-OUTPUT_DIR = Path.home() / "Downloads" / "Go Downloader"
+OUTPUT_DIR = Path.home() / "Downloads" / "Vidfall"
 TEMP_ROOT = DATA_DIR / "temp"
 TEMP_DIR = TEMP_ROOT / str(os.getpid())
 TOOLS_DIR = RESOURCES / "tools"
