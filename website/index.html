@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Go Downloader: free video downloader for Windows and Mac</title>
+<title>Go Downloader: free video downloader for Windows</title>
 <meta name="description" content="Paste a link, pick a quality up to 4K or audio only, and save the video to your computer. Free, with no ads.">
 <meta name="theme-color" content="#070919">
 <link rel="icon" href="icon.png">
@@ -40,6 +40,8 @@ h1 { font-size: clamp(2.7rem, 8.2vw, 6rem); letter-spacing: -.015em; }
 .button.main { background: var(--beam); border-color: transparent; box-shadow: 0 14px 50px -14px #6f5cff; }
 .button.main:hover { filter: brightness(1.12); }
 .button:active { transform: none; }
+.button.soon { border-style: dashed; background: none; color: var(--muted); }
+.button.soon:hover { transform: none; border-color: var(--line); }
 .button svg { width: 28px; height: 28px; flex: none; }
 .button b { display: block; font-size: 1.15rem; line-height: 1.25; }
 .button span span { font-size: .92rem; }
@@ -101,13 +103,12 @@ footer p + p { margin-top: 10px; }
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.500v7.100L3 18.500zM11.500 12.500H21V21l-9.500-1.300z"/></svg>
           <span><b>Download for Windows</b><span>Windows 10 or 11</span></span>
         </a>
-        <a class="button" data-os="mac" href="https://github.com/__REPO__/releases/latest/download/GoDownloader-Mac-AppleSilicon.dmg">
+        <div class="button soon" data-os="mac">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.500" width="16" height="11" rx="1.500"/><path d="M2 19h20" stroke-linecap="round"/></svg>
-          <span><b>Download for Mac</b><span>Apple chip (M1 or newer)</span></span>
-        </a>
+          <span><b>Mac version</b><span>Coming soon</span></span>
+        </div>
       </div>
-      <p class="after">Older Mac with an Intel chip? <a href="https://github.com/__REPO__/releases/latest/download/GoDownloader-Mac-Intel.dmg">Download the Intel version</a>.</p>
-      <p class="after phone">You're on a phone. Go Downloader runs on computers, so open this page on your Windows PC or Mac.</p>
+      <p class="after phone">You're on a phone. Go Downloader runs on computers, so open this page on your Windows PC.</p>
       <img class="shot" src="app.jpg" width="1138" height="910" alt="Go Downloader showing a video with quality choices from 144p to 4K, audio options and a Download button">
     </div>
 
@@ -133,26 +134,14 @@ footer p + p { margin-top: 10px; }
     <section class="split" id="help">
       <h2>Opening it the first time</h2>
       <div class="help">
-        <p>Go Downloader is new and isn't registered with Microsoft or Apple yet, so your computer asks you to confirm once.</p>
-        <details data-help="windows">
+        <p>Go Downloader is new and isn't registered with Microsoft yet, so your computer may ask you to confirm once.</p>
+        <details open>
           <summary>On Windows</summary>
           <ol>
             <li>Open the file you downloaded.</li>
             <li>If you see "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
             <li>Follow the installer. It doesn't need an administrator password.</li>
           </ol>
-        </details>
-        <details data-help="mac">
-          <summary>On a Mac</summary>
-          <ol>
-            <li>Open the file you downloaded and drag Go Downloader into Applications.</li>
-            <li>Open it from Applications. When your Mac says it can't check the app, click <b>Done</b>.</li>
-            <li>Go to <b>System Settings</b>, then <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
-          </ol>
-        </details>
-        <details>
-          <summary>Which Mac do I have?</summary>
-          <p>Open the Apple menu and choose <b>About This Mac</b>. If the chip name starts with "Apple", use the main Mac download. If it says "Intel", use the Intel version.</p>
         </details>
       </div>
     </section>
@@ -170,13 +159,8 @@ footer p + p { margin-top: 10px; }
 </div>
 
 <script>
-// Put the visitor's own system first and highlight it.
-const os = /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? 'mac' : 'windows';
 const get = document.getElementById('get');
-const mine = get.querySelector(`[data-os=${os}]`);
-mine.classList.add('main');
-get.prepend(mine);
-document.querySelector(`[data-help=${os}]`).open = true;
+get.querySelector('[data-os=windows]').classList.add('main');
 document.getElementById('get-again').append(...[...get.children].map(b => b.cloneNode(true)));
 
 // The same falling light as in the app.

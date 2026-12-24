@@ -1,6 +1,6 @@
 # Go Downloader
 
-A free app for Windows and Mac that saves videos to your computer. Paste a link, pick a quality up to 4K or audio only, and download. No ads, no account.
+A free app for Windows that saves videos to your computer. A Mac version is coming. Paste a link, pick a quality up to 4K or audio only, and download. No ads, no account.
 
 Downloads go straight from the video site to your computer. The app updates its download engine ([yt-dlp](https://github.com/yt-dlp/yt-dlp)) each time it opens.
 
