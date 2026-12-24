@@ -1,0 +1,60 @@
+# Builds the Windows and Mac apps, tests each one, and publishes them as a release.
+# Start it by pushing a tag such as v1.0.0, or by hand to build without publishing.
+name: Build apps
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Install Inno Setup
+        if: runner.os == 'Windows'
+        run: test -f "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" || choco install innosetup -y --no-progress
+      - run: python build.py
+      - name: Test the packaged app
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then app="dist/Go Downloader/Go Downloader.exe"
+          else app="dist/Go Downloader.app/Contents/MacOS/Go Downloader"; fi
+          "$app" --serve 8801 &
+          python check.py 8801
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            dist/GoDownloader-*.exe
+            dist/GoDownloader-*.dmg
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: files
+      - run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --title "Go Downloader $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

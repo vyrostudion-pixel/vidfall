@@ -1,0 +1,8 @@
+yt-dlp[default]>=2026.12.12
+pywebview==6.2.1
+imageio-ffmpeg==0.8.2
+deno==2.9.10
+certifi
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+pillow

@@ -1,0 +1,14 @@
+Go Downloader includes these separate programs and libraries, unmodified:
+
+yt-dlp         Unlicense          https://github.com/yt-dlp/yt-dlp
+yt-dlp-ejs     Unlicense/MIT/ISC  https://github.com/yt-dlp/ejs
+FFmpeg         GPL v3 or later    https://ffmpeg.org
+               Binary: https://pypi.org/project/imageio-ffmpeg/
+               Source: https://ffmpeg.org/download.html
+               License: https://www.gnu.org/licenses/gpl-3.0.html
+Deno           MIT                https://github.com/denoland/deno
+Mutagen        GPL v2 or later    https://github.com/quodlibet/mutagen
+pywebview      BSD 3-Clause       https://github.com/r0x0r/pywebview
+Python         PSF License        https://www.python.org
+
+License texts of the Python packages are in the folders next to this file.
