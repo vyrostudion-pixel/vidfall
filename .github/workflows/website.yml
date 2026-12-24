@@ -22,9 +22,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Point the download buttons at this repository
         run: sed -i "s|__REPO__|$GITHUB_REPOSITORY|g" website/index.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: website
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
